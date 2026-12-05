@@ -473,6 +473,101 @@
                 transition: none !important;
             }
         }
+        /* ═══════════════════════════════════════════════════
+           VISOR DE FOTOS (modal)
+        ═══════════════════════════════════════════════════ */
+        .zoomable {
+            cursor: zoom-in;
+        }
+
+        .polaroid img.zoomable:hover,
+        .galeria-fotos img.zoomable:hover {
+            filter: brightness(1.05);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(58, 46, 28, 0.88);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-card {
+            position: relative;
+            background: var(--crema);
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+            transform: scale(0.94);
+            transition: transform 0.25s ease;
+            max-width: min(92vw, 720px);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-card img {
+            display: block;
+            max-width: 100%;
+            max-height: 82vh;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            width: 44px;
+            height: 44px;
+            background: var(--verde);
+            color: var(--white);
+            border: 3px solid var(--crema);
+            border-radius: 50%;
+            font-size: 28px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--verde-oscuro);
+            transform: scale(1.1);
+        }
+
+        .modal-close:focus-visible {
+            outline: 3px solid var(--mostaza);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 600px) {
+            .modal-close {
+                top: -12px;
+                right: -12px;
+                width: 40px;
+                height: 40px;
+            }
+        }
     </style>
 </head>
 
@@ -513,12 +608,12 @@
             <img class="hero-logo" src="assets/logo-corazon-de-ime.webp" width="895" height="900"
                 alt="Logo de El Corazón de Ime">
 
-            <figure class="polaroid atras" aria-hidden="true">
-                <img src="assets/tejido-lentes.jpg" width="560" height="700" alt="">
+            <figure class="polaroid atras">
+                <img class="zoomable" src="assets/tejido-lentes.jpg" width="560" height="700" alt="Amigurumi con lentes y chaqueta negra">
                 <figcaption>con amor</figcaption>
             </figure>
             <figure class="polaroid">
-                <img src="assets/tejido-rojo.jpg" width="560" height="700" alt="Muñeco amigurumi de traje rojo tejido a crochet">
+                <img class="zoomable" src="assets/tejido-rojo.jpg" width="560" height="700" alt="Muñeco amigurumi de traje rojo tejido a crochet">
                 <figcaption>hecho a mano</figcaption>
             </figure>
 
@@ -565,11 +660,11 @@
             <div class="galeria">
                 <p class="galeria-titulo">Algunos de nuestros tejidos</p>
                 <div class="galeria-fotos">
-                    <img src="assets/tejido-rojo.jpg" width="560" height="700" loading="lazy" alt="Amigurumi de traje rojo y cabello blanco">
-                    <img src="assets/tejido-lentes.jpg" width="560" height="700" loading="lazy" alt="Amigurumi con lentes y chaqueta negra">
-                    <img src="assets/tejido-vikingo.jpg" width="560" height="700" loading="lazy" alt="Amigurumi vikingo con barba roja">
-                    <img src="assets/tejido-andy.jpg" width="560" height="700" loading="lazy" alt="Amigurumi con lentes de sol y cabello blanco">
-                    <img src="assets/tejido-gallina.jpg" width="560" height="700" loading="lazy" alt="Gallo amigurumi de colores">
+                    <img class="zoomable" src="assets/tejido-rojo.jpg" width="560" height="700" loading="lazy" alt="Amigurumi de traje rojo y cabello blanco">
+                    <img class="zoomable" src="assets/tejido-lentes.jpg" width="560" height="700" loading="lazy" alt="Amigurumi con lentes y chaqueta negra">
+                    <img class="zoomable" src="assets/tejido-vikingo.jpg" width="560" height="700" loading="lazy" alt="Amigurumi vikingo con barba roja">
+                    <img class="zoomable" src="assets/tejido-andy.jpg" width="560" height="700" loading="lazy" alt="Amigurumi con lentes de sol y cabello blanco">
+                    <img class="zoomable" src="assets/tejido-gallina.jpg" width="560" height="700" loading="lazy" alt="Gallo amigurumi de colores">
                 </div>
             </div>
 
@@ -588,7 +683,57 @@
             <p class="footer-note">Hecho a mano con <span class="corazon">&hearts;</span> · El Corazón de Ime</p>
         </section>
 
+        <!-- ── VISOR DE FOTOS ── -->
+        <div id="foto-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+            <div class="modal-card">
+                <button id="foto-modal-cerrar" class="modal-close" type="button" aria-label="Cerrar foto">&times;</button>
+                <img id="foto-modal-img" src="" alt="">
+            </div>
+        </div>
+
     </main>
+
+    <script>
+        // Visor: al hacer clic en una foto se abre grande; se cierra con la X, clic afuera o Escape
+        (function () {
+            var modal = document.getElementById('foto-modal');
+            var img = document.getElementById('foto-modal-img');
+            var cerrar = document.getElementById('foto-modal-cerrar');
+            var ultimo = null;
+
+            function abrir(foto) {
+                ultimo = foto;
+                img.src = foto.currentSrc || foto.src;
+                img.alt = foto.alt;
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                cerrar.focus();
+            }
+
+            function cerrarModal() {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                if (ultimo) ultimo.focus();
+            }
+
+            document.querySelectorAll('img.zoomable').forEach(function (foto) {
+                foto.setAttribute('tabindex', '0');
+                foto.setAttribute('role', 'button');
+                foto.addEventListener('click', function () { abrir(foto); });
+                foto.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(foto); }
+                });
+            });
+
+            cerrar.addEventListener('click', cerrarModal);
+            modal.addEventListener('click', function (e) { if (e.target === modal) cerrarModal(); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && modal.classList.contains('active')) cerrarModal();
+            });
+        })();
+    </script>
 </body>
 
 </html>
