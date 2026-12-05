@@ -2,28 +2,36 @@
 <html lang="es">
 
 <head>
-    <!-- Google Analytics -->
     <meta charset="utf-8">
-    <!-- se pone linktree/ para produccion y se quita para local -->
-    <!-- <base href="/linktree/"> -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Port Samana – Links</title>
+    <title>El Corazón de Ime – Crochet hecho a mano</title>
     <meta name="description"
-        content="Welcome to Port Samana. Your next unforgettable port day awaits. Explore Samana and get the Port Samana map.">
+        content="El Corazón de Ime: amigurumis y tejidos a crochet hechos a mano. Síguenos en Instagram, TikTok y Facebook y haz tu pedido.">
+    <meta name="theme-color" content="#E3A82B">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, etc.) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="El Corazón de Ime – Crochet hecho a mano">
+    <meta property="og:description" content="Amigurumis y tejidos a crochet hechos con todo el corazón.">
+    <meta property="og:image" content="assets/logo-corazon-de-ime.webp">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- Marca Port Samana: Gabarito (texto) + Transat (titulos y botones, Adobe Fonts kit pdc3lzu) -->
-    <link rel="preconnect" href="https://use.typekit.net" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://use.typekit.net/pdc3lzu.css" rel="stylesheet">
+    <!-- Marca: Dancing Script (titulos, parecida al logo) + Nunito (texto y botones) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@500;700;800&display=swap"
+        rel="stylesheet">
     <style>
         :root {
-            --green-dark: #163029;
-            --green-mid: #215732;
-            --cream: #F9F8F2;
-            --orange: #215732;
-            --orange-hover: #163029;
-            --dark-text: #163029;
+            /* Colores tomados del logo */
+            --mostaza: #E3A82B;
+            --mostaza-claro: #F3C95A;
+            --mostaza-oscuro: #B97F12;
+            --verde: #2F5A27;
+            --verde-oscuro: #1E3B19;
+            --crema: #FFF8EA;
+            --texto: #3A2E1C;
             --white: #fff;
         }
 
@@ -35,56 +43,160 @@
 
         html,
         body {
-            height: 100%;
+            min-height: 100%;
             overflow-x: hidden;
         }
 
         body {
-            font-family: 'Gabarito', sans-serif;
-            background: var(--cream);
-            color: var(--dark-text);
+            font-family: 'Nunito', sans-serif;
+            background: var(--crema);
+            color: var(--texto);
         }
 
         /* ═══════════════════════════════════════════════════
-           DESKTOP (> 900px) — fixed two-column layout
+           DESKTOP (> 900px) — dos columnas
         ═══════════════════════════════════════════════════ */
         .page {
             position: relative;
             width: 100%;
             min-height: 100vh;
             overflow: hidden;
-            background: var(--cream);
+            background: var(--crema);
         }
 
-        /* ── Left hero panel — dark green jungle ── */
-        .hero-panel {
-            position: absolute;
+        /* ── Panel izquierdo: fondo mostaza con textura de punto de crochet ── */
+        .hero {
+            position: fixed;
             top: 0;
             left: 0;
             width: 52vw;
-            height: 100%;
-            background: var(--green-dark) url('assets/fondo.png') center/cover no-repeat;
+            height: 100vh;
+            background-color: var(--mostaza);
+            /* textura de puntadas en "V", como un tejido */
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24' viewBox='0 0 28 24'%3E%3Cpath d='M3 4 Q7 16 14 20 Q21 16 25 4' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E"),
+                radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 60%);
+            background-size: 28px 24px, 100% 100%;
             overflow: hidden;
             z-index: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4vh 8vw 24vh 3vw;
         }
 
-        /* Depth gradient overlay */
-        .hero-panel::before {
-            content: '';
+        .hero-logo {
+            width: clamp(240px, 30vw, 470px);
+            max-height: 50vh;
+            object-fit: contain;
+            height: auto;
+            position: relative;
+            z-index: 3;
+            filter: drop-shadow(0 10px 24px rgba(90, 55, 0, .35));
+        }
+
+        /* Foto tipo polaroid de un amigurumi */
+        .polaroid {
             position: absolute;
-            inset: 0;
-            /* degradado verde desde abajo, como en las cards de Port Experience */
-            background: linear-gradient(180deg, rgba(22, 48, 41, 0) 45%, rgba(22, 48, 41, 0.95) 100%);
+            z-index: 4;
+            left: 3vw;
+            bottom: 5vh;
+            width: clamp(130px, 13vw, 210px);
+            background: var(--white);
+            padding: 8px 8px 30px;
+            border-radius: 4px;
+            transform: rotate(-7deg);
+            box-shadow: 0 12px 28px rgba(60, 35, 0, .35);
+        }
+
+        .polaroid img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .polaroid figcaption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 4px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--verde);
+        }
+
+        .polaroid.atras {
+            left: calc(3vw + clamp(90px, 9vw, 150px));
+            bottom: 7vh;
+            transform: rotate(6deg);
+            z-index: 3;
+        }
+
+        /* Galeria de tejidos */
+        .galeria {
+            width: min(100%, 520px);
+            margin-top: 1.4rem;
+        }
+
+        .galeria-titulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(26px, 2.4vw, 36px);
+            font-weight: 700;
+            color: var(--verde);
+            margin-bottom: 0.8rem;
+        }
+
+        .galeria-fotos {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: 4px 4px 12px;
+            scrollbar-width: thin;
+        }
+
+        .galeria-fotos img {
+            flex: 0 0 auto;
+            width: clamp(110px, 8.5vw, 130px);
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 4px solid var(--white);
+            box-shadow: 0 6px 14px rgba(60, 35, 0, .2);
+            scroll-snap-align: start;
+        }
+
+        /* Corazones decorativos */
+        .heart {
+            position: absolute;
+            z-index: 2;
             pointer-events: none;
-            z-index: 1;
+            opacity: .9;
         }
 
-        /* Wave divider — organic S-curve between green and cream */
+        .heart svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .h1 { top: 8%;  left: 8%;  width: 46px; transform: rotate(-14deg); }
+        .h2 { top: 14%; right: 18%; width: 30px; transform: rotate(12deg); }
+        .h3 { bottom: 14%; right: 20%; width: 40px; transform: rotate(18deg); }
+
+        /* Curva entre el panel mostaza y el crema */
         .wave-divider {
-            position: absolute;
+            position: fixed;
             top: 0;
             right: 0;
-            height: 100%;
+            height: 100vh;
             width: 54vw;
             pointer-events: none;
             z-index: 5;
@@ -97,121 +209,59 @@
             display: block;
         }
 
-        /* ── Birds ── */
-        .bird {
-            position: absolute;
-            z-index: 3;
-        }
-
-        .bird-white {
-            top: 15%;
-            left: 4vw;
-            width: clamp(130px, 48vw, 450px);
-            height: auto;
-            filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.25));
-        }
-
-        .bird-blue {
-            position: absolute;
-            top: 35%;
-            left: 28vw;
-            width: clamp(130px, 48vw, 450px);
-            height: auto;
-            transform: rotate(-8deg);
-            filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.2));
-            z-index: 20;
-        }
-
-        .bird-parrot {
-            top: 50%;
-            left: 1vw;
-            width: clamp(150px, 42vw, 360px);
-            height: auto;
-            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
-        }
-
-        /* ── Plant decoration desktop ── */
-        .plant-center {
-            position: absolute;
-            bottom: 0;
-            left: 49vw;
-            transform: translateX(-50%);
-            width: clamp(100px, 14vw, 210px);
-            height: auto;
-            z-index: 20;
-            pointer-events: none;
-        }
-
-        /* ── Video del header del website (assets/coming-soon/hero.mp4) ── */
-        .hero-video {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            z-index: 0;
-        }
-
-        /* ── Port Samana logo desktop hero ── */
-        .hero-logo {
-            position: absolute;
-            bottom: clamp(40px, 8vh, 90px);
-            left: 23vw;
-            transform: translateX(-50%);
-            width: clamp(180px, 20vw, 320px);
-            height: auto;
-            z-index: 5;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
-        }
-
-        /* ── Content panel — right side desktop ── */
+        /* ── Panel derecho: contenido ── */
         .content {
-            position: absolute;
-            top: 0;
-            right: 0;
+            position: relative;
+            margin-left: auto;
             width: 48vw;
-            height: 100%;
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: clamp(14px, 2.2vh, 34px);
-            padding: clamp(20px, 3vw, 60px) clamp(20px, 3vw, 60px);
+            gap: clamp(10px, 1.6vh, 22px);
+            padding: clamp(24px, 4vh, 60px) clamp(20px, 3vw, 60px);
             text-align: center;
-            background: var(--cream);
+            background: var(--crema);
             z-index: 6;
         }
 
         .welcome-title {
-            font-family: 'transat', 'Gabarito', sans-serif;
+            font-family: 'Dancing Script', cursive;
             font-weight: 700;
-            color: var(--green-mid);
-            font-size: clamp(44px, 5vw, 84px);
-            line-height: 1.05;
-            text-transform: uppercase;
-            letter-spacing: 0.01em;
+            color: var(--verde);
+            font-size: clamp(46px, 5vw, 84px);
+            line-height: 1;
         }
 
         .welcome-title small {
             display: block;
-            font-size: 0.5em;
-            color: var(--dark-text);
-            letter-spacing: 0.08em;
-            margin-bottom: 0.25em;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: clamp(13px, 1.1vw, 18px);
+            color: var(--mostaza-oscuro);
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            margin-bottom: 0.6em;
+        }
+
+        .welcome-title .ime {
+            color: var(--mostaza);
         }
 
         .subtitle {
             font-weight: 700;
-            color: var(--dark-text);
-            font-size: clamp(14px, 32px, 32px);
-            line-height: 1.15;
-            margin: 2rem 0;
+            color: var(--texto);
+            font-size: clamp(16px, 1.45vw, 22px);
+            line-height: 1.35;
+            max-width: 30em;
+            margin: 0.4rem 0 1.2rem;
         }
 
         .buttons {
             display: flex;
             flex-direction: column;
-            gap: clamp(10px, 1.8vw, 30px);
+            gap: clamp(10px, 1.6vh, 18px);
             width: 100%;
             align-items: center;
         }
@@ -219,31 +269,43 @@
         .cta-btn {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: clamp(10px, 2vw, 30px);
-            background: var(--orange);
-            border-radius: 16px;
+            gap: 16px;
+            background: var(--verde);
+            border-radius: 999px;
             color: var(--white);
             text-decoration: none;
-            padding: clamp(12px, 1.5vh, 20px) clamp(24px, 2.5vw, 38px);
-            width: clamp(240px, 34vw, 480px);
-            font-family: 'transat', 'Gabarito', sans-serif;
-            font-size: 36px;
-            font-weight: 400 !important;
-            letter-spacing: 0.02em;
+            padding: clamp(12px, 1.6vh, 18px) 26px;
+            width: min(100%, 440px);
+            font-weight: 800;
+            font-size: clamp(16px, 1.3vw, 20px);
             transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
-            box-shadow: 0 4px 18px rgba(33, 87, 50, 0.32);
+            box-shadow: 0 4px 0 var(--verde-oscuro), 0 8px 18px rgba(30, 59, 25, 0.25);
+        }
+
+        .cta-btn.destacado {
+            background: var(--mostaza);
+            color: var(--verde-oscuro);
+            box-shadow: 0 4px 0 var(--mostaza-oscuro), 0 8px 18px rgba(185, 127, 18, 0.3);
         }
 
         .cta-btn:hover {
-            background: var(--orange-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 26px rgba(33, 87, 50, 0.48);
+            background: var(--verde-oscuro);
+        }
+
+        .cta-btn.destacado:hover {
+            background: var(--mostaza-claro);
         }
 
         .cta-btn:focus-visible {
-            outline: 3px solid var(--green-dark);
-            outline-offset: 3px;
+            outline: 3px solid var(--mostaza-oscuro);
+            outline-offset: 4px;
+        }
+
+        .btn-icon {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
         }
 
         .btn-text {
@@ -251,547 +313,282 @@
             text-align: left;
         }
 
-        .btn-arrow-icon {
-            width: clamp(12px, 1.2vw, 22px);
+        .btn-arrow {
+            width: 12px;
             height: auto;
             flex-shrink: 0;
-            display: block;
         }
 
         .social-section {
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: clamp(6px, 1vh, 12px);
         }
 
         .social-label {
-            font-size: clamp(14px, 32px, 32px);
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(26px, 2.4vw, 36px);
             font-weight: 700;
-            color: var(--dark-text);
-            text-align: center;
-            margin: 3rem 0 1rem;
+            color: var(--verde);
+            margin: 1.6rem 0 0.8rem;
         }
 
         .social-icons {
             display: flex;
             align-items: center;
-            gap: clamp(18px, 2.5vw, 42px);
+            gap: clamp(18px, 2vw, 30px);
         }
 
         .social-icon-link {
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s, opacity 0.2s;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--mostaza);
+            color: var(--verde-oscuro);
+            transition: transform 0.2s, background 0.2s;
         }
 
         .social-icon-link:hover {
-            transform: scale(1.14);
-            opacity: 0.82;
+            transform: scale(1.12);
+            background: var(--mostaza-claro);
         }
 
-        .social-icon {
-            height: clamp(34px, 3.8vw, 58px);
-            height: auto;
-            display: block;
+        .social-icon-link svg {
+            width: 26px;
+            height: 26px;
         }
 
-        .content-plant {
-            position: absolute;
-            bottom: -5%;
-            right: -10%;
-            width: clamp(140px, 18vw, 290px);
-            height: auto;
-            pointer-events: none;
-            opacity: 1;
-            z-index: 7;
+        .footer-note {
+            margin-top: 1.4rem;
+            font-size: 14px;
+            color: #7a6a4f;
         }
 
-        .mobile-plant-left,
-        .mobile-plant-right {
-            display: none;
-        }
-
-        .photo-section,
-        .mobile-footer {
-            display: none;
+        .footer-note .corazon {
+            color: var(--mostaza-oscuro);
         }
 
         /* ═══════════════════════════════════════════════════
-           TABLET & MOBILE (≤ 900px) — stacked layout
+           TABLET Y CELULAR (≤ 900px) — todo apilado
         ═══════════════════════════════════════════════════ */
         @media (max-width: 900px) {
 
             .page {
-                position: relative;
                 display: flex;
                 flex-direction: column;
-                min-height: 100vh;
-                overflow-x: hidden;
-                overflow-y: auto;
-                background: var(--cream);
             }
 
-            .hero-panel,
-            .wave-divider,
-            .content-plant,
-            .desktop-only {
-                display: none !important;
+            .wave-divider {
+                display: none;
             }
 
-            /* ─ Mobile hero section with texture background ─ */
-            .photo-section {
-                display: block;
+            .hero {
                 position: relative;
                 width: 100%;
-                overflow: hidden;
-                height: 46vh;
-                min-height: 350px;
-                max-height: 500px;
-                background: var(--green-dark) url('assets/fondo.jpg') center/cover no-repeat;
-            }
-
-            .photo-overlay {
-                position: absolute;
-                inset: 0;
-                background: linear-gradient(180deg, rgba(22, 48, 41, 0) 40%, rgba(22, 48, 41, 0.95) 100%);
-                z-index: 1;
-            }
-
-            /* Mobile birds — EVEN LARGER size matching official screenshot */
-            .mobile-bird-white {
-                position: absolute;
-                top: 5%;
-                left: 5%;
-                width: clamp(160px, 52vw, 290px);
                 height: auto;
-                z-index: 3;
-                filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.3));
+                min-height: 340px;
+                padding: 34px 20px 70px;
             }
 
-            .mobile-bird-blue {
-                position: absolute;
-                top: 30%;
-                right: 5%;
-                width: clamp(150px, 52vw, 260px);
-                height: auto;
-                z-index: 3;
-                filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.25));
+            .hero-logo {
+                width: clamp(220px, 62vw, 340px);
+                max-height: none;
             }
 
-            .mobile-bird-parrot {
-                position: absolute;
-                top: 40%;
-                left: 5%;
-                width: clamp(160px, 42vw, 290px);
-                height: auto;
-                z-index: 3;
-                filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.35));
+            .polaroid {
+                left: auto;
+                right: 4vw;
+                bottom: 40px;
+                width: clamp(96px, 26vw, 150px);
+                padding: 6px 6px 22px;
+                transform: rotate(7deg);
             }
 
-            /* Port Samana logo — centered below birds */
-            .mobile-logo {
-                position: absolute;
-                bottom: 70px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: clamp(180px, 56vw, 280px);
-                height: auto;
-                z-index: 4;
-                filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+            .polaroid.atras {
+                display: none;
             }
 
-            /* Cream wave at the bottom of hero */
-            .photo-wave {
+            .galeria-fotos img {
+                width: 120px;
+            }
+
+            .polaroid figcaption {
+                font-size: 14px;
+                bottom: 2px;
+            }
+
+            .h1 { top: 6%; left: 5%; width: 34px; }
+            .h2 { top: 10%; right: 8%; width: 24px; }
+            .h3 { bottom: 22%; left: 6%; right: auto; width: 30px; }
+
+            /* Ola crema al final del panel mostaza */
+            .hero-wave {
+                display: block;
                 position: absolute;
                 bottom: -1px;
                 left: 0;
                 width: 100%;
-                height: 56px;
-                z-index: 5;
+                height: 48px;
+                z-index: 3;
             }
 
-            .photo-wave svg {
-                display: block;
-                width: 100%;
-                height: 100%;
-            }
-
-            /* ─ Content — taller cream section with narrower content ─ */
             .content {
                 position: relative;
+                margin-left: 0;
                 width: 100%;
-                min-height: 54vh;
-                height: auto;
-                flex: 1;
-                padding: clamp(24px, 5vw, 44px) clamp(28px, 8vw, 60px) clamp(45px, 10vw, 85px);
-                gap: clamp(12px, 2.5vw, 20px);
-                justify-content: center;
-                align-items: center;
-                background: var(--cream);
-                overflow: hidden;
-            }
-
-            .content>* {
-                position: relative;
-                z-index: 2;
+                min-height: 0;
+                padding: 18px 22px 44px;
             }
 
             .welcome-title {
-                font-size: clamp(34px, 11vw, 56px);
+                font-size: clamp(42px, 12vw, 60px);
             }
 
-            .content .subtitle {
-                font-size: clamp(18px, 5.6vw, 24px);
-            }
-
-            .content .subtitle br {
-                display: none;
+            .welcome-title small {
+                font-size: 13px;
             }
 
             .subtitle {
-                font-size: clamp(15px, 28px, 32px);
-                font-weight: 700;
-                padding: 1rem 0;
-                line-height: 1.15;
+                font-size: clamp(16px, 4.4vw, 19px);
+                margin-bottom: 0.6rem;
             }
 
             .cta-btn {
-                width: clamp(190px, 64vw, 290px);
-                font-size: 24px;
-                padding: clamp(11px, 2vw, 16px) clamp(18px, 3.5vw, 28px);
-                box-shadow: 0 4px 14px rgba(33, 87, 50, 0.28);
+                font-size: 17px;
+                padding: 14px 22px;
             }
+        }
 
-            .social-icons {
-                gap: clamp(16px, 4vw, 30px);
-            }
-
-            .social-label {
-                font-size: clamp(14px, 32px, 32px);
-                font-weight: 700;
-                text-align: center;
-                margin: 2rem 0 1rem;
-            }
-
-            .social-icon {
-                width: clamp(34px, 7.8vw, 48px);
-            }
-
-            /* Mobile plants sitting at the bottom corners of cream section — untouched by narrow buttons */
-            .mobile-plant-left {
-                display: block;
-                position: absolute;
-                bottom: -5px;
-                left: -30px;
-                width: clamp(85px, 26vw, 150px);
-                height: auto;
-                z-index: 1;
-                pointer-events: none;
-            }
-
-            .mobile-plant-right {
-                display: block;
-                position: absolute;
-                bottom: -5px;
-                right: -30px;
-                width: clamp(95px, 28vw, 165px);
-                height: auto;
-                z-index: 1;
-                pointer-events: none;
-            }
-
-            .mobile-footer {
+        @media (min-width: 901px) {
+            .hero-wave {
                 display: none;
             }
         }
 
-        /* ═══════════════════════════════════════════════════
-           MOBILE (≤ 600px)
-        ═══════════════════════════════════════════════════ */
-        @media (max-width: 600px) {
-
-            .photo-section {
-                height: 46vh;
-                min-height: 340px;
-            }
-
-            /* .subtitle {
-                font-size: clamp(14px, 4.4vw, 22px);
-            } */
-
-            .cta-btn {
-                width: clamp(190px, 66vw, 280px);
-                font-size: 16px;
-            }
-
-            .content {
-                padding: clamp(20px, 4vw, 32px) 24px clamp(45px, 10vw, 80px);
-                gap: clamp(12px, 3vw, 18px);
-            }
-
-            .social-icon {
-                width: clamp(32px, 8vw, 44px);
-            }
-
-            .mobile-plant-left {
-                width: clamp(80px, 26vw, 135px);
-            }
-
-            .mobile-plant-right {
-                width: clamp(90px, 28vw, 150px);
-            }
-        }
-
-        /* ═══════════════════════════════════════════════════
-           VIDEO MODAL (Linktree Styled)
-        ═══════════════════════════════════════════════════ */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(22, 48, 41, 0.88);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-card {
-            position: relative;
-            width: 100%;
-            max-width: 860px;
-            background: var(--cream);
-            border-radius: 24px;
-            padding: 24px 24px 20px;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(33, 87, 50, 0.2);
-            transform: scale(0.92);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .modal-overlay.active .modal-card {
-            transform: scale(1);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: -16px;
-            right: -16px;
-            width: 44px;
-            height: 44px;
-            background: var(--orange);
-            color: var(--white);
-            border: 3px solid var(--cream);
-            border-radius: 50%;
-            font-size: 26px;
-            font-weight: 700;
-            line-height: 1;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease, background 0.2s ease;
-            z-index: 10;
-        }
-
-        .modal-close:hover {
-            background: var(--orange-hover);
-            transform: scale(1.1);
-        }
-
-        .modal-video-wrapper {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-            height: 0;
-            border-radius: 16px;
-            overflow: hidden;
-            background: #000;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-        }
-
-        .modal-video-wrapper iframe,
-        .modal-video-wrapper video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-            object-fit: cover;
-            border-radius: 16px;
-        }
-
-        @media (max-width: 600px) {
-            .modal-card {
-                padding: 16px 16px 14px;
-                border-radius: 18px;
-            }
-
-            .modal-close {
-                top: -14px;
-                right: -14px;
-                width: 38px;
-                height: 38px;
-                font-size: 22px;
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
             }
         }
     </style>
 </head>
 
 <body>
+    <!-- Iconos reutilizables -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-instagram" viewBox="0 0 24 24">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.2" />
+            <circle cx="17.4" cy="6.6" r="1.4" fill="currentColor" />
+        </symbol>
+        <symbol id="i-tiktok" viewBox="0 0 24 24">
+            <path fill="currentColor"
+                d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+        </symbol>
+        <symbol id="i-facebook" viewBox="0 0 48 48">
+            <path fill="currentColor"
+                d="M41.2617 0C44.5611 0.474161 47.0008 2.91232 47.4742 6.21032V41.2454C46.9915 44.4483 44.5638 47.3593 41.1192 47.3844L29.2995 47.4715V30.6857L36.3481 30.6765L37.7354 22.3397L29.2995 22.3371V16.6828L37.738 16.6841V8.34074L29.314 8.34338C24.6787 8.36583 20.981 12.0667 20.9572 16.6947V22.3384H15.3922V30.6804H20.9559V47.4742L6.35627 47.3804C2.91175 47.358 0.482654 44.4337 0 41.2467V6.21032C0.489248 2.86742 2.93813 0.475481 6.21252 0H41.2617Z" />
+        </symbol>
+        <symbol id="i-mensaje" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"
+                d="M12 3C6.8 3 3 6.6 3 11.1c0 2.4 1.1 4.5 2.9 6L5.4 21l3.9-2c.9.3 1.8.4 2.7.4 5.2 0 9-3.6 9-8.1S17.2 3 12 3z" />
+            <path fill="currentColor" d="M12 14.6l-3-2.9a1.8 1.8 0 0 1 2.6-2.5l.4.4.4-.4a1.8 1.8 0 0 1 2.6 2.5z" />
+        </symbol>
+        <symbol id="i-corazon" viewBox="0 0 32 30">
+            <path d="M16 29C7 22 1 16.4 1 9.6 1 4.8 4.7 1 9.3 1c2.8 0 5.2 1.4 6.7 3.6C17.5 2.4 19.9 1 22.7 1 27.3 1 31 4.8 31 9.6 31 16.4 25 22 16 29z" />
+        </symbol>
+    </svg>
+
     <main class="page">
-        <!-- Google Tag Manager (noscript) -->
-        <!-- End Google Tag Manager (noscript) -->
-        <!-- ── DESKTOP: LEFT HERO PANEL (hidden on mobile) ── -->
-        <div class="hero-panel" aria-hidden="true">
-            <video class="hero-video" autoplay muted loop playsinline webkit-playsinline disablepictureinpicture
-                disableremoteplayback preload="auto" poster="../assets/coming-soon/hero.webp">
-                <source src="https://portsamana.do/coming-soon/assets/img/hero.mp4" type="video/mp4">
-            </video>
-            <img class="hero-logo" src="assets/logo-port-samana.webp" alt="Port Samana">
+
+        <!-- ── PANEL MOSTAZA (izquierda en escritorio / arriba en celular) ── -->
+        <div class="hero">
+            <span class="heart h1" aria-hidden="true"><svg viewBox="0 0 32 30" fill="#2F5A27"><use href="#i-corazon" /></svg></span>
+            <span class="heart h2" aria-hidden="true"><svg viewBox="0 0 32 30" fill="#FFF8EA"><use href="#i-corazon" /></svg></span>
+            <span class="heart h3" aria-hidden="true"><svg viewBox="0 0 32 30" fill="#2F5A27"><use href="#i-corazon" /></svg></span>
+
+            <img class="hero-logo" src="assets/logo-corazon-de-ime.webp" width="895" height="900"
+                alt="Logo de El Corazón de Ime">
+
+            <figure class="polaroid atras" aria-hidden="true">
+                <img src="assets/tejido-lentes.jpg" width="560" height="700" alt="">
+                <figcaption>con amor</figcaption>
+            </figure>
+            <figure class="polaroid">
+                <img src="assets/tejido-rojo.jpg" width="560" height="700" alt="Muñeco amigurumi de traje rojo tejido a crochet">
+                <figcaption>hecho a mano</figcaption>
+            </figure>
+
+            <svg class="hero-wave" viewBox="0 0 768 64" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,64 L0,32 Q192,0 384,32 Q576,64 768,48 L768,64 Z" fill="#FFF8EA" />
+            </svg>
         </div>
 
-        <!-- Wave / curve divider -->
+        <!-- Curva entre los dos paneles (solo escritorio) -->
         <div class="wave-divider" aria-hidden="true">
             <img src="vector-1.svg" alt="">
         </div>
 
-        <!-- Desktop overlapping elements above wave curve & content -->
+        <!-- ── CONTENIDO ── -->
+        <section class="content" aria-label="Enlaces de El Corazón de Ime">
 
-        <!-- ── MOBILE: HERO SECTION (hidden on desktop) ── -->
-        <div class="photo-section" aria-hidden="true">
-            <div class="photo-overlay"></div>
-            <!-- el video se mueve aqui en celular (ver script al final) -->
-            <img class="mobile-logo" src="assets/logo-port-samana.webp" alt="Port Samana">
-            <!-- Cream wave at bottom -->
-            <div class="photo-wave">
-                <svg viewBox="0 0 768 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0,64 L0,32 Q192,0 384,32 Q576,64 768,48 L768,64 Z" fill="#F9F8F2" />
-                </svg>
-            </div>
-        </div>
+            <h1 class="welcome-title"><small>Bienvenid@ a</small>El Corazón <span class="ime">de Ime</span></h1>
 
-        <!-- ── CONTENT PANEL (right desktop / center mobile) ── -->
-        <section class="content" aria-label="Welcome to Port Samana">
+            <p class="subtitle">Amigurumis y tejidos a crochet hechos a mano, puntada a puntada y con todo el corazón.</p>
 
-            <h1 class="welcome-title"><small>Welcome to</small>Port&nbsp;Samana</h1>
-
-            <p class="subtitle">Your next unforgettable<br>
-                port day&nbsp;awaits.</p>
-
-            <!-- Two CTA buttons -->
             <div class="buttons">
-                <a class="cta-btn" id="explore-samana-btn" href="portsamana-destino.mp4">
-                    <span class="btn-text">Explore&nbsp;Samana</span>
-                    <img class="btn-arrow-icon" src="assets/arrow_back_ios.svg" alt="" aria-hidden="true">
+                <a class="cta-btn destacado" id="pedido-btn" href="https://ig.me/m/elcorazondeime" target="_blank" rel="noopener">
+                    <svg class="btn-icon" aria-hidden="true"><use href="#i-mensaje" /></svg>
+                    <span class="btn-text">Haz tu pedido</span>
+                    <img class="btn-arrow" src="assets/arrow.svg" alt="" aria-hidden="true">
                 </a>
-                <a class="cta-btn" id="port-samana-map-btn" href="map.html">
-                    <span class="btn-text">Port Samana&nbsp;Map</span>
-                    <img class="btn-arrow-icon" src="assets/arrow_back_ios.svg" alt="" aria-hidden="true">
+                <a class="cta-btn" id="instagram-btn" href="https://www.instagram.com/elcorazondeime/" target="_blank" rel="noopener">
+                    <svg class="btn-icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+                    <span class="btn-text">Nuestros tejidos en Instagram</span>
+                    <img class="btn-arrow" src="assets/arrow-white.svg" alt="" aria-hidden="true">
+                </a>
+                <a class="cta-btn" id="tiktok-btn" href="https://www.tiktok.com/@elcorazondeiime" target="_blank" rel="noopener">
+                    <svg class="btn-icon" aria-hidden="true"><use href="#i-tiktok" /></svg>
+                    <span class="btn-text">Videos del taller en TikTok</span>
+                    <img class="btn-arrow" src="assets/arrow-white.svg" alt="" aria-hidden="true">
+                </a>
+                <a class="cta-btn" id="facebook-btn" href="https://www.facebook.com/share/1EBK6BetHG/" target="_blank" rel="noopener">
+                    <svg class="btn-icon" aria-hidden="true"><use href="#i-facebook" /></svg>
+                    <span class="btn-text">Síguenos en Facebook</span>
+                    <img class="btn-arrow" src="assets/arrow-white.svg" alt="" aria-hidden="true">
                 </a>
             </div>
 
-            <!-- Social links -->
-            <div class="social-section">
-                <p class="social-label">Let's connect!</p>
-                <div class="social-icons">
-                    <a class="social-icon-link" id="facebook-link" href="https://www.facebook.com/Portsamana/"
-                        target="_blank" rel="noopener" aria-label="Port Samana en Facebook">
-                        <img class="social-icon" src="assets/fb logo.svg" alt="Facebook">
-                    </a>
-                    <a class="social-icon-link" id="instagram-link" href="https://www.instagram.com/portsamana/"
-                        target="_blank" rel="noopener" aria-label="Port Samana en Instagram">
-                        <img class="social-icon" src="assets/ig logo.svg" alt="Instagram">
-                    </a>
-                    <a class="social-icon-link" id="tripadvisor-link"
-                        href="https://www.tripadvisor.com/Attraction_Review-g25940787-d34767811-Reviews-Port_Samana-Arroyo_Barril_Samana_Province_Dominican_Republic.html"
-                        target="_blank" rel="noopener" aria-label="Port Samana en TripAdvisor">
-                        <img class="social-icon" src="assets/TripAdvisorLogo.svg" alt="TripAdvisor">
-                    </a>
+            <div class="galeria">
+                <p class="galeria-titulo">Algunos de nuestros tejidos</p>
+                <div class="galeria-fotos">
+                    <img src="assets/tejido-rojo.jpg" width="560" height="700" loading="lazy" alt="Amigurumi de traje rojo y cabello blanco">
+                    <img src="assets/tejido-lentes.jpg" width="560" height="700" loading="lazy" alt="Amigurumi con lentes y chaqueta negra">
+                    <img src="assets/tejido-vikingo.jpg" width="560" height="700" loading="lazy" alt="Amigurumi vikingo con barba roja">
+                    <img src="assets/tejido-andy.jpg" width="560" height="700" loading="lazy" alt="Amigurumi con lentes de sol y cabello blanco">
+                    <img src="assets/tejido-gallina.jpg" width="560" height="700" loading="lazy" alt="Gallo amigurumi de colores">
                 </div>
             </div>
 
+            <div class="social-section">
+                <p class="social-label" style="margin-top:.6rem">¡Sigamos tejiendo juntos!</p>
+                <div class="social-icons">
+                    <a class="social-icon-link" href="https://www.instagram.com/elcorazondeime/" target="_blank" rel="noopener"
+                        aria-label="El Corazón de Ime en Instagram"><svg aria-hidden="true"><use href="#i-instagram" /></svg></a>
+                    <a class="social-icon-link" href="https://www.tiktok.com/@elcorazondeiime" target="_blank" rel="noopener"
+                        aria-label="El Corazón de Ime en TikTok"><svg aria-hidden="true"><use href="#i-tiktok" /></svg></a>
+                    <a class="social-icon-link" href="https://www.facebook.com/share/1EBK6BetHG/" target="_blank" rel="noopener"
+                        aria-label="El Corazón de Ime en Facebook"><svg aria-hidden="true"><use href="#i-facebook" /></svg></a>
+                </div>
+            </div>
 
-
+            <p class="footer-note">Hecho a mano con <span class="corazon">&hearts;</span> · El Corazón de Ime</p>
         </section>
 
-        <!-- ── VIDEO MODAL (como el del aviario) ── -->
-        <!-- portsamana-destino.mp4 no va en git (pesa mucho): se copia a mano a produccion -->
-        <div id="video-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true"
-            aria-label="Port Samana Video">
-            <div class="modal-card">
-                <button id="modal-close-btn" class="modal-close" aria-label="Close video">&times;</button>
-                <div class="modal-video-wrapper">
-                    <video id="modal-video-player" controls playsinline preload="none">
-                        <source src="portsamana-destino.mp4" type="video/mp4">
-                    </video>
-                </div>
-            </div>
-        </div>
-
     </main>
-
-    <script>
-        // Modal del video: el boton abre el video en un modal (sin JS, el enlace abre el mp4 directo)
-        (function () {
-            var btn = document.getElementById('explore-samana-btn');
-            var modal = document.getElementById('video-modal');
-            var closeBtn = document.getElementById('modal-close-btn');
-            var player = document.getElementById('modal-video-player');
-
-            function openModal(e) {
-                if (e) e.preventDefault();
-                modal.classList.add('active');
-                modal.setAttribute('aria-hidden', 'false');
-                player.currentTime = 0;
-                var p = player.play(); if (p && p.catch) p.catch(function () {});
-            }
-
-            function closeModal() {
-                modal.classList.remove('active');
-                modal.setAttribute('aria-hidden', 'true');
-                player.pause();
-            }
-
-            btn.addEventListener('click', openModal);
-            closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-            document.addEventListener('keydown', function (e) {
-                if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
-            });
-        })();
-
-        // Un solo video: en celular se mueve al hero de arriba para no descargarlo dos veces
-        (function () {
-            var video = document.querySelector('.hero-video');
-            var desk = document.querySelector('.hero-panel');
-            var mob = document.querySelector('.photo-section');
-            var mq = window.matchMedia('(max-width: 900px)');
-            function place() {
-                var target = mq.matches ? mob : desk;
-                if (video.parentNode !== target) {
-                    target.insertBefore(video, target.firstChild);
-                    var p = video.play(); if (p && p.catch) p.catch(function () {});
-                }
-            }
-            place();
-            if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
-        })();
-    </script>
-
 </body>
 
 </html>
